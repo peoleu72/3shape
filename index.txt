@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마음도형 30년 | 3도형 그림심리상담실</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF8F5',
+                        warmPaper: '#FFFDF9',
+                        sage: {
+                            50: '#F2F6F4',
+                            100: '#E2ECE8',
+                            500: '#5E8B7E',
+                            600: '#4B7468',
+                            700: '#3B5D53',
+                        },
+                        terracotta: {
+                            50: '#FDF3F0',
+                            100: '#FBE4DD',
+                            500: '#D96B52',
+                            600: '#C25840',
+                        },
+                        slateInk: '#2D3142',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 부드러운 스크롤 및 캔버스 터치 제어 */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FAF8F5;
+            color: #2D3142;
+            -webkit-font-smoothing: antialiased;
+        }
+        .drawing-canvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F2F0EC;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C9C3B8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A9A193;
+        }
+        @keyframes gentlePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(0.98); }
+        }
+        .animate-gentle-pulse {
+            animation: gentlePulse 2.4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-sage-100 selection:text-sage-700">
+
+    <!-- 상단 헤더 네비게이션 -->
+    <header class="sticky top-0 z-30 bg-warmPaper/90 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- 브랜드 로고 및 타이틀 -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-2xl bg-sage-50 border border-sage-100 flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+                    <!-- 3도형 심볼 SVG -->
+                    <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="13" cy="14" r="6.5" stroke="#5E8B7E" stroke-width="2.2" fill="#5E8B7E" fill-opacity="0.15"/>
+                        <path d="M23 9L29.5 20.5H16.5L23 9Z" stroke="#D96B52" stroke-width="2.2" stroke-linejoin="round" fill="#D96B52" fill-opacity="0.15"/>
+                        <rect x="11" y="19" width="11" height="11" rx="2" stroke="#4A7C9B" stroke-width="2.2" fill="#4A7C9B" fill-opacity="0.15"/>
+                    </svg>
+                </div>
+                <div class="truncate">
+                    <h1 class="text-base sm:text-lg font-bold text-slateInk tracking-tight truncate">마음도형 30년</h1>
+                    <p class="text-xs text-stone-500 hidden sm:block">30년 경력 심리상담사의 3도형(○·△·□) 그림상담실</p>
+                </div>
+            </div>
+
+            <!-- 헤더 우측 버튼 영역 -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="btnOpenGuide" type="button"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-stone-600 bg-stone-100/80 hover:bg-stone-200/80 transition">
+                    <svg class="w-4 h-4 text-sage-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span>상담 안내</span>
+                </button>
+                <button id="btnOpenHistory" type="button"
+                    class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-sage-700 bg-sage-50 hover:bg-sage-100 border border-sage-200/70 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span>상담 기록</span>
+                    <span id="historyCountBadge" class="hidden ml-0.5 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-sage-600 text-white">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- 좌측: 그림 그리기 스튜디오 (7 cols) -->
+            <section class="lg:col-span-7 flex flex-col gap-4">
+
+                <!-- 상담사 안내 배너 -->
+                <div class="bg-warmPaper rounded-2xl p-4 border border-stone-200/80 shadow-sm flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-full bg-sage-500 text-white flex items-center justify-center shrink-0 text-sm font-bold shadow-sm">
+                        상담
+                    </div>
+                    <div class="text-sm leading-relaxed text-stone-700">
+                        <p class="font-semibold text-slateInk">동그라미(○), 세모(△), 네모(□)로 지금의 마음을 그려보세요.</p>
+                        <p class="text-xs sm:text-sm text-stone-500 mt-0.5">
+                            잘 그리려 애쓰지 않아도 괜찮습니다. 세 도형을 자유롭게 배치하거나 겹쳐서 추상화나 풍경, 사물로 표현해 보세요.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 캔버스 & 도구 카드 -->
+                <div class="bg-warmPaper rounded-3xl border border-stone-200/90 shadow-sm overflow-hidden">
+                    <!-- 도구 모음 1: 그리기 모드 및 실행 제어 -->
+                    <div class="px-3 sm:px-4 py-3 bg-stone-50/90 border-b border-stone-200/70 flex flex-wrap items-center justify-between gap-2">
+                        <!-- 그리기 도구 선택 -->
+                        <div class="flex flex-wrap items-center gap-1.5" role="toolbar" aria-label="그리기 도구">
+                            <button type="button" data-tool="freehand" class="tool-btn active-tool px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                                </svg>
+                                <span>자유 펜</span>
+                            </button>
+                            <button type="button" data-tool="circle" class="tool-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
+                                <span class="text-sm leading-none">○</span>
+                                <span>동그라미</span>
+                            </button>
+                            <button type="button" data-tool="triangle" class="tool-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
+                                <span class="text-sm leading-none">△</span>
+                                <span>세모</span>
+                            </button>
+                            <button type="button" data-tool="square" class="tool-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
+                                <span class="text-sm leading-none">□</span>
+                                <span>네모</span>
+                            </button>
+                            <button type="button" data-tool="eraser" class="tool-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-5-5a2.828 2.828 0 010-4l7-7a2.828 2.828 0 014 0l5 5a2.828 2.828 0 010 4l-4 4z"/>
+                                </svg>
+                                <span>지우개</span>
+                            </button>
+                        </div>
+
+                        <!-- 실행 취소 / 다시 실행 / 초기화 / 저장 -->
+                        <div class="flex items-center gap-1">
+                            <button id="btnUndo" type="button" title="실행 취소" disabled
+                                class="p-2 rounded-xl text-stone-600 hover:bg-stone-200/70 disabled:opacity-35 disabled:pointer-events-none transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/>
+                                </svg>
+                            </button>
+                            <button id="btnRedo" type="button" title="다시 실행" disabled
+                                class="p-2 rounded-xl text-stone-600 hover:bg-stone-200/70 disabled:opacity-35 disabled:pointer-events-none transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 10h-10a8 8 0 00-8 8v2M21 10l-6 6m6-6l-6-6"/>
+                                </svg>
+                            </button>
+                            <button id="btnDownload" type="button" title="그림 이미지 저장"
+                                class="p-2 rounded-xl text-stone-600 hover:bg-stone-200/70 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                </svg>
+                            </button>
+                            <button id="btnClear" type="button" title="전체 지우기"
+                                class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-terracotta-600 hover:bg-terracotta-50 transition">
+                                지우기
+                            </button>
+                        </div>
+                    <!-- 도구 모음 2: 단색 검정 펜 안내 및 선 굵기 -->
+                    <div class="px-3 sm:px-4 py-2.5 bg-warmPaper border-b border-stone-200/70 flex flex-wrap items-center justify-between gap-3">
+                        <!-- 단색 검정 펜 표시 -->
+                        <div class="flex items-center gap-2 text-xs font-medium text-stone-600" aria-label="단색 검정 펜 사용 중">
+                            <span class="w-4 h-4 rounded-full bg-[#111111] ring-2 ring-offset-2 ring-stone-300 shrink-0"></span>
+                            <span>검정 단색 펜</span>
+                            <span class="text-[11px] text-stone-400 hidden sm:inline">· 형태와 선의 흐름에 집중해 보세요</span>
+                        </div>
+
+                        <!-- 선 굵기 선택 -->
+                        <div class="flex items-center gap-1.5 bg-stone-100 p-1 rounded-xl">
+                            <button type="button" data-size="thin" class="size-btn px-2.5 py-1 rounded-lg text-xs font-medium transition">가늘게</button>
+                            <button type="button" data-size="medium" class="size-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-white text-slateInk shadow-sm transition">보통</button>
+                            <button type="button" data-size="thick" class="size-btn px-2.5 py-1 rounded-lg text-xs font-medium transition">굵게</button>
+                        </div>
+                    </div>
+
+                    <!-- 반응형 도화지 캔버스 컨테이너 -->
+                    <div id="canvasContainer" class="relative w-full aspect-[4/3] bg-white select-none overflow-hidden">
+                        <!-- 캔버스: 고정 width/height 속성 없이 JS로 반응형 설정 -->
+                        <canvas id="drawingCanvas" class="drawing-canvas block w-full h-full"></canvas>
+
+                        <!-- 첫 획을 긋기 전 부드러운 가이드 오버레이 -->
+                        <div id="canvasPlaceholder" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-6 text-center transition-opacity duration-300">
+                            <div class="flex items-center gap-4 text-stone-300 mb-3">
+                                <span class="text-4xl sm:text-5xl font-light">○</span>
+                                <span class="text-4xl sm:text-5xl font-light">△</span>
+                                <span class="text-4xl sm:text-5xl font-light">□</span>
+                            </div>
+                            <p class="text-sm sm:text-base font-medium text-stone-400">이 도화지 위에 자유롭게 마음을 그려보세요</p>
+                            <p class="text-xs text-stone-300 mt-1">자유 펜으로 직접 그리거나, 상단 도형 도구를 드래그해 배치할 수 있습니다</p>
+                        </div>
+                    </div>
+
+                    <!-- 하단 캔버스 상태 표시줄 -->
+                    <div class="px-4 py-2 bg-stone-50/70 border-t border-stone-200/60 flex items-center justify-between text-xs text-stone-500">
+                        <span id="canvasStatusText">준비됨 · 자유 펜</span>
+                        <span id="strokeCounter">획 수: 0</span>
+                    </div>
+                </div>
+
+                <!-- 그림 부가 정보 및 분석 요청 카드 -->
+                <div class="bg-warmPaper rounded-3xl p-4 sm:p-5 border border-stone-200/90 shadow-sm space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label for="drawingTitleInput" class="block text-xs font-semibold text-stone-600 mb-1.5">그림에 붙여주고 싶은 제목 (선택)</label>
+                            <input id="drawingTitleInput" type="text" maxlength="40" placeholder="예: 나만의 작은 쉼터, 복잡한 하루"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm text-slateInk placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500 transition">
+                        </div>
+                        <div>
+                            <span class="block text-xs font-semibold text-stone-600 mb-1.5">가장 먼저 손이 간 도형은? (선택)</span>
+                            <div class="grid grid-cols-4 gap-1.5" id="firstShapeGroup">
+                                <button type="button" data-first-shape="동그라미(○)" class="first-shape-btn py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs font-medium text-stone-600 hover:bg-sage-50 transition">○ 원</button>
+                                <button type="button" data-first-shape="세모(△)" class="first-shape-btn py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs font-medium text-stone-600 hover:bg-sage-50 transition">△ 세모</button>
+                                <button type="button" data-first-shape="네모(□)" class="first-shape-btn py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs font-medium text-stone-600 hover:bg-sage-50 transition">□ 네모</button>
+                                <button type="button" data-first-shape="기억 안 남" class="first-shape-btn py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs font-medium text-stone-600 hover:bg-sage-50 transition">모름</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="userNoteInput" class="block text-xs font-semibold text-stone-600 mb-1.5">그림을 그리며 들었던 생각이나 요즘 고민 (선택)</label>
+                        <input id="userNoteInput" type="text" maxlength="140" placeholder="예: 요즘 마음이 조금 지쳐있는데, 왠지 네모를 크게 그리게 되었어요."
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm text-slateInk placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500 transition">
+                    </div>
+
+                    <!-- 분석 요청 버튼 -->
+                    <button id="btnAnalyze" type="button"
+                        class="w-full py-3.5 px-5 rounded-2xl bg-sage-600 hover:bg-sage-700 active:scale-[0.99] text-white font-semibold text-sm sm:text-base shadow-md shadow-sage-600/20 flex items-center justify-center gap-2.5 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                        <span>30년 차 심리상담사에게 그림 해석 받기</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 우측: 심리상담 분석 리포트 및 1:1 대화실 (5 cols) -->
+            <section class="lg:col-span-5 flex flex-col gap-4" id="reportSection">
+
+                <!-- 1. 초기 대기 상태 (3도형 상징 안내) -->
+                <div id="emptyReportState" class="bg-warmPaper rounded-3xl p-5 sm:p-6 border border-stone-200/90 shadow-sm space-y-5">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sage-500 to-sage-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="inline-block px-2 py-0.5 rounded-full bg-sage-50 text-sage-700 text-[11px] font-semibold mb-1">30년 경력 임상·미술심리상담사</span>
+                            <h2 class="text-lg font-bold text-slateInk">마음의 도형을 읽어드립니다</h2>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        안녕하세요. 지난 30년간 수많은 내담자분들의 그림 속에서 말로 다 담지 못한 마음의 이야기를 함께 들어왔습니다.
+                        도화지에 <strong>동그라미, 세모, 네모</strong>를 검정색 선으로 그려주시면, 도형의 크기·위치·겹침·선의 흐름과 여백을 세심하게 살펴 따뜻한 해석을 전해드릴게요.
+                    </p>
+
+                    <!-- 3도형 심리 상징 미니 카드 -->
+                    <div class="space-y-2.5">
+                        <h3 class="text-xs font-bold text-stone-500 uppercase tracking-wider">3도형이 품고 있는 심리적 상징</h3>
+                        <div class="p-3.5 rounded-2xl bg-sage-50/70 border border-sage-100 flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-full bg-white text-sage-600 font-bold flex items-center justify-center shrink-0 shadow-sm">○</span>
+                            <div>
+                                <p class="text-sm font-bold text-slateInk">동그라미 · 관계와 감정</p>
+                                <p class="text-xs text-stone-600 mt-0.5">포용력, 유연성, 정서적 유대감, 타인과의 경계와 자기 수용을 비춥니다.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-terracotta-50/70 border border-terracotta-100 flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-full bg-white text-terracotta-500 font-bold flex items-center justify-center shrink-0 shadow-sm">△</span>
+                            <div>
+                                <p class="text-sm font-bold text-slateInk">세모 · 에너지와 방향성</p>
+                                <p class="text-xs text-stone-600 mt-0.5">목표 의식, 추진력, 변화 욕구, 혹은 내면의 긴장과 방어 에너지를 담습니다.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-100 flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-full bg-white text-sky-700 font-bold flex items-center justify-center shrink-0 shadow-sm">□</span>
+                            <div>
+                                <p class="text-sm font-bold text-slateInk">네모 · 안정과 구조</p>
+                                <p class="text-xs text-stone-600 mt-0.5">현실 감각, 책임감, 질서와 안전 욕구, 스스로를 지키는 단단한 틀을 뜻합니다.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200/70 text-xs text-stone-500 leading-relaxed">
+                        💡 <strong>상담 팁:</strong> 세 도형을 모두 쓰셔도 좋고, 유독 끌리는 도형만 반복해서 그리셔도 좋습니다. 그리지 않은 도형 역시 중요한 마음의 단서가 됩니다.
+                    </div>
+                </div>
+
+                <!-- 2. 분석 진행 중 로딩 상태 -->
+                <div id="loadingReportState" class="hidden bg-warmPaper rounded-3xl p-8 border border-stone-200/90 shadow-sm text-center space-y-5">
+                    <div class="relative w-16 h-16 mx-auto">
+                        <div class="absolute inset-0 rounded-full border-4 border-sage-100"></div>
+                        <div class="absolute inset-0 rounded-full border-4 border-sage-600 border-t-transparent animate-spin"></div>
+                        <div class="absolute inset-0 flex items-center justify-center text-sage-600 font-bold text-sm">○△□</div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <h3 class="text-base font-bold text-slateInk">상담사가 그림을 차분히 살피고 있습니다</h3>
+                        <p id="loadingMessage" class="text-sm text-sage-700 font-medium animate-gentle-pulse">
+                            도형의 배치와 첫인상을 읽고 있습니다...
+                        </p>
+                    </div>
+                    <p class="text-xs text-stone-400">잠시 숨을 고르며 기다려 주세요. 보통 5~10초 정도 소요됩니다.</p>
+                </div>
+
+                <!-- 3. 분석 완료 리포트 상태 -->
+                <div id="resultReportState" class="hidden space-y-4">
+                    <!-- 리포트 메인 카드 -->
+                    <article class="bg-warmPaper rounded-3xl border border-stone-200/90 shadow-sm overflow-hidden">
+                        <!-- 리포트 상단 요약 배너 -->
+                        <div class="p-5 sm:p-6 bg-gradient-to-br from-sage-600 to-sage-700 text-white space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-xs font-medium backdrop-blur-sm">
+                                    <span>30년 차 상담사 심층 해석</span>
+                                </span>
+                                <button id="btnCopyReport" type="button"
+                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-medium transition">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                    </svg>
+                                    <span>리포트 복사</span>
+                                </button>
+                            </div>
+                            <h2 id="reportSummaryTitle" class="text-lg sm:text-xl font-bold leading-snug"></h2>
+                            <p id="reportWarmOpening" class="text-sm text-sage-50/95 leading-relaxed"></p>
+                        </div>
+
+                        <!-- 리포트 상세 내용 -->
+                        <div class="p-5 sm:p-6 space-y-5">
+                            <!-- 핵심 정서 키워드 -->
+                            <div>
+                                <h3 class="text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">현재 마음의 핵심 키워드</h3>
+                                <div id="reportKeywords" class="flex flex-wrap gap-1.5"></div>
+                                <p id="reportEmotionalState" class="text-sm text-stone-700 leading-relaxed mt-2.5"></p>
+                            </div>
+
+                            <hr class="border-stone-200/70">
+
+                            <!-- 3도형별 심층 해석 -->
+                            <div class="space-y-3">
+                                <h3 class="text-sm font-bold text-slateInk flex items-center gap-1.5">
+                                    <span class="w-1.5 h-4 rounded-full bg-sage-600 inline-block"></span>
+                                    <span>3도형별 심층 해석 (○ · △ · □)</span>
+                                </h3>
+                                <div id="reportShapeAnalysis" class="space-y-2.5"></div>
+                            </div>
+
+                            <!-- 공간 배치 · 선의 흐름 · 여백 분석 -->
+                            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200/70 space-y-2">
+                                <h3 class="text-sm font-bold text-slateInk flex items-center gap-1.5">
+                                    <span class="w-1.5 h-4 rounded-full bg-amber-500 inline-block"></span>
+                                    <span>공간 배치 · 선의 흐름 · 여백 심리</span>
+                                </h3>
+                                <p id="reportSpatialAnalysis" class="text-sm text-stone-700 leading-relaxed"></p>
+                                <div id="reportMetricsRow" class="pt-2 flex flex-wrap gap-1.5"></div>
+                            </div>
+
+                            <!-- 30년 상담사의 따뜻한 조언 & 실천 제안 -->
+                            <div class="p-4 rounded-2xl bg-sage-50/70 border border-sage-200/70 space-y-2.5">
+                                <h3 class="text-sm font-bold text-sage-800 flex items-center gap-1.5">
+                                    <span>🌿</span>
+                                    <span>30년 차 상담사의 마음 돌봄 처방</span>
+                                </h3>
+                                <p id="reportCounselorAdvice" class="text-sm text-stone-700 leading-relaxed"></p>
+                                <ul id="reportActionSteps" class="space-y-1.5 pt-1"></ul>
+                            </div>
+
+                            <!-- 스스로에게 던져보는 성찰 질문 -->
+                            <div class="p-4 rounded-2xl bg-terracotta-50/60 border border-terracotta-100 space-y-2">
+                                <h3 class="text-sm font-bold text-terracotta-600 flex items-center gap-1.5">
+                                    <span>💬</span>
+                                    <span>오늘 나에게 건네보는 질문</span>
+                                </h3>
+                                <ul id="reportReflectionQuestions" class="space-y-1.5 text-sm text-stone-700"></ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 1:1 후속 그림 상담 대화 카드 -->
+                    <div class="bg-warmPaper rounded-3xl border border-stone-200/90 shadow-sm overflow-hidden">
+                        <div class="px-5 py-3.5 bg-stone-50 border-b border-stone-200/70 flex items-center justify-between">
+                            <div>
+                                <h3 class="text-sm font-bold text-slateInk">상담사와 1:1 후속 이야기 나누기</h3>
+                                <p class="text-xs text-stone-500">해석 중 궁금한 부분이나 떠오른 감정을 편하게 말씀해 보세요.</p>
+                            </div>
+                        </div>
+
+                        <!-- 대화 메시지 영역 -->
+                        <div id="chatMessages" class="p-4 max-h-72 overflow-y-auto space-y-3 bg-cream/40">
+                            <!-- 초기 안내 말풍선 -->
+                            <div class="flex items-start gap-2.5">
+                                <div class="w-7 h-7 rounded-full bg-sage-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">상담</div>
+                                <div class="bg-white border border-stone-200/80 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs sm:text-sm text-stone-700 leading-relaxed shadow-sm">
+                                    그림 해석을 보시며 마음에 와닿았거나, "이 부분은 왜 이렇게 보셨나요?" 하고 궁금한 점이 있으실까요? 편하게 이야기를 이어가 보아요.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 추천 빠른 질문 칩 -->
+                        <div class="px-4 py-2 bg-warmPaper border-t border-stone-100 flex flex-wrap gap-1.5">
+                            <button type="button" class="quick-chat-btn px-2.5 py-1 rounded-full bg-stone-100 hover:bg-sage-50 hover:text-sage-700 text-[11px] font-medium text-stone-600 transition">
+                                가장 눈에 띄는 강점은 무엇인가요?
+                            </button>
+                            <button type="button" class="quick-chat-btn px-2.5 py-1 rounded-full bg-stone-100 hover:bg-sage-50 hover:text-sage-700 text-[11px] font-medium text-stone-600 transition">
+                                대인관계 측면에서 해석해 주세요
+                            </button>
+                            <button type="button" class="quick-chat-btn px-2.5 py-1 rounded-full bg-stone-100 hover:bg-sage-50 hover:text-sage-700 text-[11px] font-medium text-stone-600 transition">
+                                지금 마음을 편하게 하려면?
+                            </button>
+                        </div>
+
+                        <!-- 대화 입력 폼 -->
+                        <form id="chatForm" class="p-3 bg-warmPaper border-t border-stone-200/70 flex items-center gap-2">
+                            <input id="chatInput" type="text" placeholder="상담사에게 마음을 털어놓아 보세요..."
+                                class="flex-1 px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500">
+                            <button id="btnSendChat" type="submit"
+                                class="px-4 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold transition shrink-0 disabled:opacity-50">
+                                전송
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 하단 윤리적 안내 푸터 -->
+    <footer class="mt-auto border-t border-stone-200/70 bg-warmPaper/60 py-4 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-400 text-center sm:text-left">
+            <p>본 3도형 그림심리분석은 자기 이해와 정서적 성찰을 돕는 상담 보조 도구이며, 전문적인 의학적·임상적 진단을 대체하지 않습니다.</p>
+            <p class="shrink-0">© 마음도형 30년 · 3도형 그림심리상담실</p>
+        </div>
+    </footer>
+
+    <!-- 상담 안내 모달 -->
+    <div id="guideModal" class="hidden fixed inset-0 z-50 bg-slateInk/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-warmPaper rounded-3xl max-w-lg w-full p-6 shadow-xl border border-stone-200 space-y-4 max-h-[85vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-bold text-slateInk">3도형 그림심리상담 안내</h2>
+                <button type="button" data-close-modal="guideModal" class="p-1.5 rounded-xl text-stone-400 hover:bg-stone-100 hover:text-stone-700 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="space-y-3 text-sm text-stone-600 leading-relaxed">
+                <p>
+                    <strong>3도형 그림상담</strong>은 가장 단순하고 보편적인 세 가지 기하학 도형(<strong>동그라미 ○, 세모 △, 네모 □</strong>)을 활용하여 무의식적 정서와 현재의 심리적 균형을 부드럽게 탐색하는 투사적 미술상담 기법입니다.
+                </p>
+                <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200/70 space-y-2">
+                    <p class="font-semibold text-slateInk">어떻게 그리면 좋을까요?</p>
+                    <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm">
+                        <li>눈을 잠시 감고 지금 내 마음의 상태에 집중해 보세요.</li>
+                        <li>동그라미, 세모, 네모를 검정색 선으로 원하는 크기·굵기·개수만큼 자유롭게 그려보세요.</li>
+                        <li>도형들이 서로 겹치거나, 특정 사물(집, 나무, 사람, 우주 등)을 이루어도 좋습니다.</li>
+                        <li>다 그린 뒤 떠오르는 제목을 붙이고 분석 버튼을 눌러보세요.</li>
+                    </ol>
+                </div>
+                <p class="text-xs text-stone-500">
+                    ※ 검정 단색 투사 검사 방식으로, 30년 차 심리상담사의 해석 프레임(도형 상징, 공간 배치, 선의 에너지와 여백)을 바탕으로 현재 내담자의 강점과 돌봄 포인트를 따뜻하게 읽어드립니다.
+                </p>
+            </div>
+            <button type="button" data-close-modal="guideModal"
+                class="w-full py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold transition">
+                편안한 마음으로 그려보기
+            </button>
+        </div>
+    </div>
+
+    <!-- 상담 기록 모달 -->
+    <div id="historyModal" class="hidden fixed inset-0 z-50 bg-slateInk/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-warmPaper rounded-3xl max-w-2xl w-full p-6 shadow-xl border border-stone-200 flex flex-col max-h-[85vh]">
+            <div class="flex items-center justify-between pb-3 border-b border-stone-200/70">
+                <div>
+                    <h2 class="text-lg font-bold text-slateInk">나의 그림상담 기록</h2>
+                    <p class="text-xs text-stone-500">이 브라우저에 안전하게 보관된 이전 상담 기록입니다.</p>
+                </div>
+                <button type="button" data-close-modal="historyModal" class="p-1.5 rounded-xl text-stone-400 hover:bg-stone-100 hover:text-stone-700 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="historyList" class="py-4 overflow-y-auto space-y-3 flex-1">
+                <!-- JS로 동적 렌더링 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 전체 지우기 확인 모달 (alert/confirm 대체) -->
+    <div id="confirmClearModal" class="hidden fixed inset-0 z-50 bg-slateInk/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-warmPaper rounded-3xl max-w-sm w-full p-6 shadow-xl border border-stone-200 space-y-4">
+            <h3 class="text-base font-bold text-slateInk">도화지를 깨끗이 비울까요?</h3>
+            <p class="text-sm text-stone-600">지금까지 그리신 그림이 모두 지워집니다. 새로운 마음으로 다시 그리시겠어요?</p>
+            <div class="flex items-center justify-end gap-2 pt-1">
+                <button type="button" data-close-modal="confirmClearModal"
+                    class="px-4 py-2 rounded-xl text-sm font-medium text-stone-600 bg-stone-100 hover:bg-stone-200 transition">취소</button>
+                <button id="btnConfirmClear" type="button"
+                    class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-terracotta-500 hover:bg-terracotta-600 transition">비우기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 커스텀 토스트 메시지 박스 -->
+    <div id="toastBox" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-300">
+        <div id="toastInner" class="px-4 py-2.5 rounded-2xl bg-slateInk text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2">
+            <span id="toastText"></span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * =========================================================================
+         * 마음도형 30년 - 3도형 그림심리상담 웹 애플리케이션
+         * - 반응형 정규화 좌표 기반 캔버스 드로잉 (리사이즈/고해상도 완벽 대응)
+         * - Gemini Vision API (gemini-3-flash-preview) 기반 30년 경력 상담사 심층 분석
+         * - 1:1 후속 그림 상담 채팅 및 LocalStorage 상담 기록 보관
+         * =========================================================================
+         */
+
+        // Gemini API 설정 (런타임에서 apiKey 자동 주입)
+        const apiKey = "";
+        const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        // 단색 검정 잉크 설정 (투사 그림상담 표준 단색 방식)
+        const BLACK_INK_COLOR = '#111111';
+
+        // 브러시 상대 굵기 (캔버스 너비 대비 비율)
+        const SIZE_RATIOS = {
+            thin: 0.0038,
+            medium: 0.0078,
+            thick: 0.0155,
+        };
+
+        // 브러시 굵기 한글 라벨
+        const SIZE_LABELS = {
+            thin: '가느다란 선',
+            medium: '보통 굵기',
+            thick: '굵고 힘 있는 선',
+        };
+
+        // 도구 한글 라벨
+        const TOOL_LABELS = {
+            freehand: '자유 펜',
+            circle: '동그라미(○) 드래그',
+            triangle: '세모(△) 드래그',
+            square: '네모(□) 드래그',
+            eraser: '지우개',
+        };
+
+        // 애플리케이션 전역 상태
+        const state = {
+            tool: 'freehand',
+            color: BLACK_INK_COLOR,
+            sizeKey: 'medium',
+            firstShape: '',
+            strokes: [],          // 정규화된 좌표 [0..1] 기반 획 데이터 배열
+            redoStack: [],        // 다시 실행 스택
+            isDrawing: false,
+            currentStroke: null,
+            drawingStartTime: null,
+            lastAnalyzedImageBase64: null,
+            lastReport: null,
+            chatHistory: [],      // 1:1 후속 상담 대화 기록
+            isAnalyzing: false,
+            isChatting: false,
+            historyKey: 'three_shapes_counseling_history_v1',
+        };
+
+        // DOM 요소 참조
+        const canvasContainer = document.getElementById('canvasContainer');
+        const canvas = document.getElementById('drawingCanvas');
+        const ctx = canvas.getContext('2d');
+        const canvasPlaceholder = document.getElementById('canvasPlaceholder');
+        const canvasStatusText = document.getElementById('canvasStatusText');
+        const strokeCounter = document.getElementById('strokeCounter');
+        const btnUndo = document.getElementById('btnUndo');
+        const btnRedo = document.getElementById('btnRedo');
+        const btnClear = document.getElementById('btnClear');
+        const btnDownload = document.getElementById('btnDownload');
+        const btnAnalyze = document.getElementById('btnAnalyze');
+        const drawingTitleInput = document.getElementById('drawingTitleInput');
+        const userNoteInput = document.getElementById('userNoteInput');
+
+        const emptyReportState = document.getElementById('emptyReportState');
+        const loadingReportState = document.getElementById('loadingReportState');
+        const resultReportState = document.getElementById('resultReportState');
+        const loadingMessageEl = document.getElementById('loadingMessage');
+
+        const chatMessagesEl = document.getElementById('chatMessages');
+        const chatForm = document.getElementById('chatForm');
+        const chatInput = document.getElementById('chatInput');
+        const btnSendChat = document.getElementById('btnSendChat');
+
+        const historyCountBadge = document.getElementById('historyCountBadge');
+        const historyListEl = document.getElementById('historyList');
+
+        let toastTimer = null;
+        let loadingMsgTimer = null;
+
+        /**
+         * 커스텀 토스트 알림 표시 (alert 대체)
+         */
+        function showToast(message, isError = false) {
+            const toastBox = document.getElementById('toastBox');
+            const toastInner = document.getElementById('toastInner');
+            const toastText = document.getElementById('toastText');
+
+            toastText.textContent = message;
+            toastInner.className = isError
+                ? 'px-4 py-2.5 rounded-2xl bg-terracotta-600 text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2'
+                : 'px-4 py-2.5 rounded-2xl bg-slateInk text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2';
+
+            toastBox.classList.remove('opacity-0', 'translate-y-2');
+            toastBox.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastBox.classList.remove('opacity-100', 'translate-y-0');
+                toastBox.classList.add('opacity-0', 'translate-y-2');
+            }, 3000);
+        }
+
+        /**
+         * 색상 팔레트 버튼 렌더링
+         */
+        function renderColorPalette() {
+            colorPaletteEl.innerHTML = '';
+            COLOR_PALETTE.forEach((item) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.title = item.name;
+                btn.setAttribute('aria-label', item.name);
+                btn.dataset.hex = item.hex;
+                const isSelected = state.color === item.hex && state.tool !== 'eraser';
+                btn.className = `w-7 h-7 rounded-full transition-transform hover:scale-110 focus:outline-none ${
+                    isSelected ? 'ring-2 ring-offset-2 ring-sage-600 scale-110' : 'ring-1 ring-black/10'
+                }`;
+                btn.style.backgroundColor = item.hex;
+                btn.addEventListener('click', () => {
+                    state.color = item.hex;
+                    if (state.tool === 'eraser') {
+                        selectTool('freehand');
+                    }
+                    renderColorPalette();
+                });
+                colorPaletteEl.appendChild(btn);
+            });
+        }
+
+        /**
+         * 도구 선택 상태 업데이트
+         */
+        function selectTool(toolName) {
+            state.tool = toolName;
+            document.querySelectorAll('.tool-btn').forEach((btn) => {
+                const isActive = btn.dataset.tool === toolName;
+                if (isActive) {
+                    btn.classList.add('bg-sage-600', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-white', 'text-stone-600', 'hover:bg-stone-100', 'border', 'border-stone-200/80');
+                } else {
+                    btn.classList.remove('bg-sage-600', 'text-white', 'shadow-sm');
+                    btn.classList.add('bg-white', 'text-stone-600', 'hover:bg-stone-100', 'border', 'border-stone-200/80');
+                }
+            });
+            canvasStatusText.textContent = `사용 중 · ${TOOL_LABELS[toolName]}`;
+        }
+
+        /**
+         * 반응형 캔버스 크기 재조정 및 다시 그리기
+         * - 컨테이너 크기 및 디바이스 픽셀 비율(DPR)에 맞춰 캔버스 해상도를 동적으로 설정합니다.
+         */
+        function resizeCanvas() {
+            const rect = canvasContainer.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.round(rect.width * dpr);
+            canvas.height = Math.round(rect.height * dpr);
+
+            redrawCanvas();
+        }
+
+        /**
+         * 단일 획(자유 펜, 원, 세모, 네모, 지우개) 렌더링
+         */
+        function drawSingleStroke(targetCtx, width, height, stroke) {
+            if (!stroke) return;
+
+            targetCtx.save();
+            targetCtx.lineCap = 'round';
+            targetCtx.lineJoin = 'round';
+            targetCtx.strokeStyle = stroke.type === 'eraser' ? '#FFFFFF' : stroke.color;
+            targetCtx.lineWidth = Math.max(1.5, stroke.widthRatio * width);
+
+            if (stroke.type === 'freehand' || stroke.type === 'eraser') {
+                const pts = stroke.points;
+                if (!pts || pts.length === 0) {
+                    targetCtx.restore();
+                    return;
+                }
+                targetCtx.beginPath();
+                const startX = pts[0].x * width;
+                const startY = pts[0].y * height;
+
+                if (pts.length === 1) {
+                    // 점 찍기 표현
+                    targetCtx.fillStyle = targetCtx.strokeStyle;
+                    targetCtx.arc(startX, startY, targetCtx.lineWidth / 2, 0, Math.PI * 2);
+                    targetCtx.fill();
+                } else {
+                    targetCtx.moveTo(startX, startY);
+                    for (let i = 1; i < pts.length; i++) {
+                        const prev = pts[i - 1];
+                        const curr = pts[i];
+                        const midX = ((prev.x + curr.x) / 2) * width;
+                        const midY = ((prev.y + curr.y) / 2) * height;
+                        targetCtx.quadraticCurveTo(prev.x * width, prev.y * height, midX, midY);
+                    }
+                    const last = pts[pts.length - 1];
+                    targetCtx.lineTo(last.x * width, last.y * height);
+                    targetCtx.stroke();
+                }
+            } else if (stroke.start && stroke.end) {
+                const x1 = stroke.start.x * width;
+                const y1 = stroke.start.y * height;
+                const x2 = stroke.end.x * width;
+                const y2 = stroke.end.y * height;
+
+                targetCtx.beginPath();
+                if (stroke.type === 'circle') {
+                    const cx = (x1 + x2) / 2;
+                    const cy = (y1 + y2) / 2;
+                    const rx = Math.abs(x2 - x1) / 2;
+                    const ry = Math.abs(y2 - y1) / 2;
+                    if (rx > 1 || ry > 1) {
+                        targetCtx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+                        targetCtx.stroke();
+                    }
+                } else if (stroke.type === 'square') {
+                    const left = Math.min(x1, x2);
+                    const top = Math.min(y1, y2);
+                    const rectW = Math.abs(x2 - x1);
+                    const rectH = Math.abs(y2 - y1);
+                    if (rectW > 1 || rectH > 1) {
+                        targetCtx.strokeRect(left, top, rectW, rectH);
+                    }
+                } else if (stroke.type === 'triangle') {
+                    const left = Math.min(x1, x2);
+                    const right = Math.max(x1, x2);
+                    const top = Math.min(y1, y2);
+                    const bottom = Math.max(y1, y2);
+                    const midX = (left + right) / 2;
+                    if (right - left > 1 || bottom - top > 1) {
+                        targetCtx.moveTo(midX, top);
+                        targetCtx.lineTo(right, bottom);
+                        targetCtx.lineTo(left, bottom);
+                        targetCtx.closePath();
+                        targetCtx.stroke();
+                    }
+                }
+            }
+
+            targetCtx.restore();
+        }
+
+        /**
+         * 전체 캔버스 다시 그리기
+         */
+        function redrawCanvas() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+
+            for (const stroke of state.strokes) {
+                drawSingleStroke(ctx, w, h, stroke);
+            }
+            if (state.currentStroke) {
+                drawSingleStroke(ctx, w, h, state.currentStroke);
+            }
+
+            updateCanvasUI();
+        }
+
+        /**
+         * 캔버스 상태(플레이스홀더, 실행 취소 버튼, 획 수) 갱신
+         */
+        function updateCanvasUI() {
+            const count = state.strokes.length;
+            strokeCounter.textContent = `획 수: ${count}`;
+            btnUndo.disabled = count === 0;
+            btnRedo.disabled = state.redoStack.length === 0;
+
+            if (count > 0 || state.currentStroke) {
+                canvasPlaceholder.classList.add('opacity-0');
+            } else {
+                canvasPlaceholder.classList.remove('opacity-0');
+            }
+        }
+
+        /**
+         * 포인터/터치 이벤트에서 정규화 좌표(0~1) 추출
+         */
+        function getNormalizedPoint(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)),
+                y: Math.max(0, Math.min(1, (clientY - rect.top) / rect.height)),
+            };
+        }
+
+        /**
+         * 그리기 시작 핸들러
+         */
+        function handleDrawStart(e) {
+            if (e.button !== undefined && e.button !== 0) return;
+            e.preventDefault();
+
+            const pt = getNormalizedPoint(e);
+            if (!state.drawingStartTime) {
+                state.drawingStartTime = Date.now();
+            }
+
+            state.isDrawing = true;
+            const widthRatio = state.tool === 'eraser'
+                ? SIZE_RATIOS[state.sizeKey] * 2.6
+                : SIZE_RATIOS[state.sizeKey];
+
+            if (state.tool === 'freehand' || state.tool === 'eraser') {
+                state.currentStroke = {
+                    type: state.tool,
+                    color: BLACK_INK_COLOR,
+                    sizeKey: state.sizeKey,
+                    widthRatio,
+                    points: [pt],
+                };
+            } else {
+                state.currentStroke = {
+                    type: state.tool,
+                    color: BLACK_INK_COLOR,
+                    sizeKey: state.sizeKey,
+                    widthRatio,
+                    start: pt,
+                    end: pt,
+                };
+            }
+            redrawCanvas();
+        }
+
+        /**
+         * 그리기 이동 핸들러
+         */
+        function handleDrawMove(e) {
+            if (!state.isDrawing || !state.currentStroke) return;
+            e.preventDefault();
+
+            const pt = getNormalizedPoint(e);
+            if (state.currentStroke.type === 'freehand' || state.currentStroke.type === 'eraser') {
+                const pts = state.currentStroke.points;
+                const last = pts[pts.length - 1];
+                const dist = Math.hypot(pt.x - last.x, pt.y - last.y);
+                // 너무 촘촘한 중복 포인트 방지
+                if (dist > 0.002) {
+                    pts.push(pt);
+                }
+            } else {
+                state.currentStroke.end = pt;
+            }
+            redrawCanvas();
+        }
+
+        /**
+         * 그리기 종료 핸들러
+         */
+        function handleDrawEnd() {
+            if (!state.isDrawing || !state.currentStroke) return;
+            state.isDrawing = false;
+
+            // 의미 있는 획만 저장
+            const s = state.currentStroke;
+            const isValidShape = (s.type === 'freehand' || s.type === 'eraser')
+                ? s.points.length > 0
+                : Math.hypot(s.end.x - s.start.x, s.end.y - s.start.y) > 0.008;
+
+            if (isValidShape) {
+                state.strokes.push(s);
+                state.redoStack = [];
+            }
+            state.currentStroke = null;
+            redrawCanvas();
+        }
+
+        /**
+         * 그림 메타데이터(공간 분포, 선 굵기, 도구 사용, 소요 시간) 계산
+         * - 상담사의 시각적 해석을 돕기 위한 객관적 관찰 지표입니다.
+         */
+        function computeDrawingMetrics() {
+            const visibleStrokes = state.strokes.filter((s) => s.type !== 'eraser');
+            const sizeCounts = { thin: 0, medium: 0, thick: 0 };
+            const toolCounts = { freehand: 0, circle: 0, triangle: 0, square: 0 };
+            let sumX = 0;
+            let sumY = 0;
+            let sampleCount = 0;
+            let minX = 1, maxX = 0, minY = 1, maxY = 0;
+
+            visibleStrokes.forEach((s) => {
+                if (s.sizeKey && sizeCounts[s.sizeKey] !== undefined) sizeCounts[s.sizeKey]++;
+                if (toolCounts[s.type] !== undefined) toolCounts[s.type]++;
+
+                const pts = s.points || [s.start, s.end];
+                pts.forEach((p) => {
+                    sumX += p.x;
+                    sumY += p.y;
+                    sampleCount++;
+                    minX = Math.min(minX, p.x);
+                    maxX = Math.max(maxX, p.x);
+                    minY = Math.min(minY, p.y);
+                    maxY = Math.max(maxY, p.y);
+                });
+            });
+
+            const avgX = sampleCount ? sumX / sampleCount : 0.5;
+            const avgY = sampleCount ? sumY / sampleCount : 0.5;
+
+            const horizontalPos = avgX < 0.38 ? '좌측 편중' : avgX > 0.62 ? '우측 편중' : '좌우 균형(중앙)';
+            const verticalPos = avgY < 0.38 ? '상단 편중' : avgY > 0.62 ? '하단 편중' : '상하 균형(중앙)';
+            const coverageArea = sampleCount ? Math.round((maxX - minX) * (maxY - minY) * 100) : 0;
+
+            // 가장 많이 사용한 선 굵기 판별
+            const dominantSizeKey = Object.entries(sizeCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || 'medium';
+            const dominantSizeLabel = SIZE_LABELS[dominantSizeKey] || '보통 굵기';
+
+            const durationSec = state.drawingStartTime
+                ? Math.max(1, Math.round((Date.now() - state.drawingStartTime) / 1000))
+                : 0;
+
+            return {
+                strokeCount: visibleStrokes.length,
+                dominantSizeLabel,
+                toolCounts,
+                horizontalPos,
+                verticalPos,
+                coverageArea,
+                durationSec,
+            };
+        }
+
+        /**
+         * 고화질 백색 배경 PNG Base64 추출 (AI 분석 및 저장용)
+         */
+        function exportCanvasToPngDataUrl(targetWidth = 960, targetHeight = 720) {
+            const offscreen = document.createElement('canvas');
+            offscreen.width = targetWidth;
+            offscreen.height = targetHeight;
+            const oCtx = offscreen.getContext('2d');
+
+            oCtx.fillStyle = '#FFFFFF';
+            oCtx.fillRect(0, 0, targetWidth, targetHeight);
+
+            for (const stroke of state.strokes) {
+                drawSingleStroke(oCtx, targetWidth, targetHeight, stroke);
+            }
+            return offscreen.toDataURL('image/png');
+        }
+
+        /**
+         * 지수 백오프(Exponential Backoff) 적용 Gemini API 호출 헬퍼
+         */
+        async function fetchGeminiWithRetry(payload, maxRetries = 5) {
+            let delay = 1000;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(GEMINI_API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload),
+                    });
+
+                    if (response.ok) {
+                        return await response.json();
+                    }
+
+                    // 429(요청 과다) 또는 5xx 일시 오류 시 재시도
+                    if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
+                        await new Promise((resolve) => setTimeout(resolve, delay));
+                        delay *= 2;
+                        continue;
+                    }
+
+                    const errorText = await response.text();
+                    throw new Error(`API 오류 (${response.status}): ${errorText}`);
+                } catch (err) {
+                    if (attempt < maxRetries) {
+                        await new Promise((resolve) => setTimeout(resolve, delay));
+                        delay *= 2;
+                        continue;
+                    }
+                    throw err;
+                }
+            }
+            throw new Error('응답을 받지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        }
+
+        /**
+         * 30년 차 심리상담사 그림 분석 요청 실행
+         */
+        async function analyzeDrawing() {
+            const visibleStrokes = state.strokes.filter((s) => s.type !== 'eraser');
+            if (visibleStrokes.length === 0) {
+                showToast('먼저 도화지에 동그라미, 세모, 네모를 그려주세요.', true);
+                return;
+            }
+            if (state.isAnalyzing) return;
+
+            state.isAnalyzing = true;
+            btnAnalyze.disabled = true;
+
+            // 로딩 상태 전환 및 따뜻한 진행 메시지 순환
+            emptyReportState.classList.add('hidden');
+            resultReportState.classList.add('hidden');
+            loadingReportState.classList.remove('hidden');
+
+            const loadingSteps = [
+                '도형의 크기와 첫인상을 차분히 살피고 있습니다...',
+                '동그라미·세모·네모의 관계와 겹침을 읽고 있습니다...',
+                '공간 배치와 선의 흐름, 여백의 균형을 분석 중입니다...',
+                '30년 차 상담사의 따뜻한 조언을 정리하고 있습니다...',
+            ];
+            let stepIdx = 0;
+            loadingMessageEl.textContent = loadingSteps[0];
+            clearInterval(loadingMsgTimer);
+            loadingMsgTimer = setInterval(() => {
+                stepIdx = (stepIdx + 1) % loadingSteps.length;
+                loadingMessageEl.textContent = loadingSteps[stepIdx];
+            }, 2200);
+
+            // 모바일 환경에서는 리포트 영역으로 부드럽게 스크롤
+            if (window.innerWidth < 1024) {
+                loadingReportState.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            try {
+                const dataUrl = exportCanvasToPngDataUrl(960, 720);
+                const base64Data = dataUrl.split(',')[1];
+                const metrics = computeDrawingMetrics();
+                const drawingTitle = drawingTitleInput.value.trim();
+                const userNote = userNoteInput.value.trim();
+
+                const systemPrompt = `당신은 지난 30년간 임상 및 미술심리상담 현장에서 수많은 내담자를 만나온 따뜻하고 노련한 대한민국 심리상담 전문가입니다.
+당신의 전문 분야는 '3도형 그림심리상담(동그라미 ○, 세모 △, 네모 □)'입니다.
+이 상담은 검정색 단색 펜만 사용하는 투사 그림검사 방식이므로, 색채 선택 대신 도형의 형태·크기·위치·겹침·선의 굵기(필압과 에너지)·여백 활용에 깊이 집중해 해석합니다.
+
+[분석 원칙]
+1. 단정적이거나 불안감을 조장하는 병리적 진단을 절대 하지 마세요. 대신 내담자의 현재 정서, 관계 방식, 에너지 흐름, 내면의 강점과 욕구를 따뜻하고 깊이 있는 상담사의 어조(존댓말, 공감적 경청 태도)로 풀어내세요.
+2. 전달받은 그림 이미지를 면밀히 관찰하세요. 실제로 그림 속에 나타난 도형(동그라미, 세모, 네모)의 유무, 상대적 크기, 개수, 배치(상/하/좌/우/중앙), 겹침이나 연결성, 열린 선/닫힌 선, 선의 굵기와 떨림/힘, 여백의 비율, 그림이 특정 사물이나 풍경으로 조합되었는지 여부를 구체적으로 언급하며 해석하세요.
+3. 검정색 단색으로만 그리는 환경이므로 "색을 쓰지 않았다"거나 "무채색이라 우울하다" 같은 색채 기반 해석은 절대 하지 마세요.
+4. 만약 세 도형 중 그려지지 않거나 아주 작게 표현된 도형이 있다면, 그것이 의미하는 심리적 여백이나 현재 잠시 내려두고 있는 영역으로 부드럽게 짚어주세요.
+5. 내담자가 입력한 제목, 먼저 그린 도형, 현재 고민이 있다면 그림의 시각적 특징과 자연스럽게 연결해 주세요.
+6. 반드시 지정된 JSON 스키마 형식으로만 한국어 응답을 생성하세요.`;
+
+                const userPrompt = `내담자가 검정 단색 3도형(동그라미·세모·네모) 그림상담 도화지에 그린 그림을 분석해 주세요.
+
+[내담자 부가 정보]
+- 그림 제목: ${drawingTitle || '(제목 없음)'}
+- 가장 먼저 손이 간 도형: ${state.firstShape || '(미선택)'}
+- 내담자의 한 줄 메모: ${userNote || '(메모 없음)'}
+
+[그림 관찰 참고 데이터]
+- 사용 색상: 검정색 단색 (고정)
+- 총 획 수: ${metrics.strokeCount}회
+- 주로 사용한 선 굵기: ${metrics.dominantSizeLabel}
+- 무게중심 배치: 가로(${metrics.horizontalPos}), 세로(${metrics.verticalPos})
+- 도화지 활용 면적 비율: 약 ${metrics.coverageArea}%
+- 그리기 소요 시간: 약 ${metrics.durationSec}초
+
+실제 첨부된 그림 이미지를 세심하게 보고 30년 경력 심리상담사의 깊이 있는 해석 리포트를 작성해 주세요.`;
+
+                const payload = {
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }],
+                    },
+                    contents: [
+                        {
+                            role: 'user',
+                            parts: [
+                                { text: userPrompt },
+                                {
+                                    inlineData: {
+                                        mimeType: 'image/png',
+                                        data: base64Data,
+                                    },
+                                },
+                            ],
+                        },
+                    ],
+                    generationConfig: {
+                        responseMimeType: 'application/json',
+                        responseSchema: {
+                            type: 'OBJECT',
+                            properties: {
+                                summaryTitle: {
+                                    type: 'STRING',
+                                    description: '그림 전체를 아우르는 따뜻하고 시적인 한 줄 요약 제목',
+                                },
+                                warmOpening: {
+                                    type: 'STRING',
+                                    description: '30년 차 상담사의 따뜻한 첫인사 및 그림을 보았을 때 느껴지는 전체 첫인상 (2~3문장)',
+                                },
+                                keywords: {
+                                    type: 'ARRAY',
+                                    items: { type: 'STRING' },
+                                    description: '현재 심리 상태와 강점을 나타내는 핵심 키워드 3~5개 (해시태그 없이 단어/구문)',
+                                },
+                                emotionalState: {
+                                    type: 'STRING',
+                                    description: '현재 내담자의 핵심 심리 상태, 내면의 욕구, 그리고 그림에서 발견되는 긍정적 강점 설명 (3~4문장)',
+                                },
+                                shapeAnalysis: {
+                                    type: 'ARRAY',
+                                    description: '동그라미(○), 세모(△), 네모(□) 3가지 도형 각각의 해석',
+                                    items: {
+                                        type: 'OBJECT',
+                                        properties: {
+                                            shapeType: {
+                                                type: 'STRING',
+                                                description: 'circle, triangle, square 중 하나',
+                                            },
+                                            shapeLabel: {
+                                                type: 'STRING',
+                                                description: '예: 동그라미 (○) · 관계와 감정',
+                                            },
+                                            observation: {
+                                                type: 'STRING',
+                                                description: '그림 속에서 이 도형이 어떻게 나타났는지 구체적 시각 관찰 한 줄',
+                                            },
+                                            interpretation: {
+                                                type: 'STRING',
+                                                description: '해당 도형에 대한 심리상담적 해석 (2~3문장)',
+                                            },
+                                        },
+                                        required: ['shapeType', 'shapeLabel', 'observation', 'interpretation'],
+                                    },
+                                },
+                                spatialAndColorAnalysis: {
+                                    type: 'STRING',
+                                    description: '도화지 공간 배치(상하좌우·중앙), 도형 간의 거리와 겹침, 선의 굵기·흐름 및 여백 활용에 대한 종합 해석 (3~4문장, 단색 검정 그림이므로 색채 평가는 제외)',
+                                },
+                                counselorAdvice: {
+                                    type: 'STRING',
+                                    description: '30년 차 상담사가 전하는 현실적이고 따뜻한 위로와 조언 (2~3문장)',
+                                },
+                                actionSteps: {
+                                    type: 'ARRAY',
+                                    items: { type: 'STRING' },
+                                    description: '오늘 일상에서 가볍게 실천할 수 있는 마음 돌봄 행동 제안 2~3가지',
+                                },
+                                reflectionQuestions: {
+                                    type: 'ARRAY',
+                                    items: { type: 'STRING' },
+                                    description: '내담자가 스스로에게 다정하게 물어볼 수 있는 성찰 질문 2가지',
+                                },
+                            },
+                            required: [
+                                'summaryTitle',
+                                'warmOpening',
+                                'keywords',
+                                'emotionalState',
+                                'shapeAnalysis',
+                                'spatialAndColorAnalysis',
+                                'counselorAdvice',
+                                'actionSteps',
+                                'reflectionQuestions',
+                            ],
+                        },
+                    },
+                };
+
+                const result = await fetchGeminiWithRetry(payload);
+                const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (!rawText) {
+                    throw new Error('분석 결과를 생성하지 못했습니다.');
+                }
+
+                // 혹시 마크다운 코드펜스가 섞인 경우 안전하게 정제 후 파싱
+                const cleanedJson = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+                const report = JSON.parse(cleanedJson);
+
+                // 상태 저장 및 렌더링
+                state.lastAnalyzedImageBase64 = base64Data;
+                state.lastReport = report;
+                state.chatHistory = []; // 새 그림 분석 시 1:1 대화 초기화
+
+                renderReport(report, metrics);
+                resetChatUI();
+                saveSessionToHistory({
+                    id: Date.now().toString(),
+                    createdAt: new Date().toLocaleString('ko-KR'),
+                    title: drawingTitle || report.summaryTitle,
+                    thumbnail: exportCanvasToPngDataUrl(360, 270),
+                    report,
+                    metrics,
+                });
+
+                showToast('30년 차 상담사의 그림 해석이 도착했습니다.');
+            } catch (error) {
+                console.error('분석 오류:', error);
+                loadingReportState.classList.add('hidden');
+                if (state.lastReport) {
+                    resultReportState.classList.remove('hidden');
+                } else {
+                    emptyReportState.classList.remove('hidden');
+                }
+                showToast('그림 해석 중 잠시 연결이 원활하지 않았습니다. 다시 시도해 주세요.', true);
+            } finally {
+                clearInterval(loadingMsgTimer);
+                state.isAnalyzing = false;
+                btnAnalyze.disabled = false;
+            }
+        }
+
+        /**
+         * 분석 결과 리포트를 화면에 렌더링
+         */
+        function renderReport(report, metrics) {
+            document.getElementById('reportSummaryTitle').textContent = report.summaryTitle || '당신의 마음이 담긴 3도형 이야기';
+            document.getElementById('reportWarmOpening').textContent = report.warmOpening || '';
+            document.getElementById('reportEmotionalState').textContent = report.emotionalState || '';
+            document.getElementById('reportSpatialAnalysis').textContent = report.spatialAndColorAnalysis || '';
+            document.getElementById('reportCounselorAdvice').textContent = report.counselorAdvice || '';
+
+            // 핵심 키워드 뱃지
+            const keywordsEl = document.getElementById('reportKeywords');
+            keywordsEl.innerHTML = '';
+            (report.keywords || []).forEach((kw) => {
+                const span = document.createElement('span');
+                span.className = 'px-3 py-1 rounded-full bg-sage-50 border border-sage-200/80 text-sage-700 text-xs font-semibold';
+                span.textContent = `#${kw.replace(/^#/, '')}`;
+                keywordsEl.appendChild(span);
+            });
+
+            // 3도형별 심층 해석 카드
+            const shapeContainer = document.getElementById('reportShapeAnalysis');
+            shapeContainer.innerHTML = '';
+            const styleMap = {
+                circle: {
+                    symbol: '○',
+                    bg: 'bg-sage-50/70 border-sage-100',
+                    badge: 'bg-white text-sage-600',
+                },
+                triangle: {
+                    symbol: '△',
+                    bg: 'bg-terracotta-50/70 border-terracotta-100',
+                    badge: 'bg-white text-terracotta-500',
+                },
+                square: {
+                    symbol: '□',
+                    bg: 'bg-sky-50/70 border-sky-100',
+                    badge: 'bg-white text-sky-700',
+                },
+            };
+
+            (report.shapeAnalysis || []).forEach((item) => {
+                const cfg = styleMap[item.shapeType] || styleMap.circle;
+                const card = document.createElement('div');
+                card.className = `p-3.5 rounded-2xl border ${cfg.bg} space-y-1.5`;
+                card.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full ${cfg.badge} font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">${cfg.symbol}</span>
+                        <h4 class="text-sm font-bold text-slateInk"></h4>
+                    </div>
+                    <p class="text-xs font-medium text-stone-500 pl-9 observation-text"></p>
+                    <p class="text-sm text-stone-700 leading-relaxed pl-9 interp-text"></p>
+                `;
+                card.querySelector('h4').textContent = item.shapeLabel || '';
+                card.querySelector('.observation-text').textContent = item.observation ? `관찰: ${item.observation}` : '';
+                card.querySelector('.interp-text').textContent = item.interpretation || '';
+                shapeContainer.appendChild(card);
+            });
+
+            // 객관적 그림 지표 칩
+            const metricsRow = document.getElementById('reportMetricsRow');
+            metricsRow.innerHTML = '';
+            if (metrics) {
+                const chips = [
+                    `배치: ${metrics.horizontalPos} · ${metrics.verticalPos}`,
+                    `활용 면적: 약 ${metrics.coverageArea}%`,
+                    metrics.dominantSizeLabel ? `주요 선: ${metrics.dominantSizeLabel}` : `총 획 수: ${metrics.strokeCount || 0}회`,
+                ];
+                chips.forEach((txt) => {
+                    const c = document.createElement('span');
+                    c.className = 'px-2.5 py-1 rounded-lg bg-white border border-stone-200/80 text-[11px] font-medium text-stone-600';
+                    c.textContent = txt;
+                    metricsRow.appendChild(c);
+                });
+            }
+
+            // 마음 돌봄 실천 제안
+            const actionsEl = document.getElementById('reportActionSteps');
+            actionsEl.innerHTML = '';
+            (report.actionSteps || []).forEach((step) => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-2 text-xs sm:text-sm text-stone-700';
+                li.innerHTML = `<span class="text-sage-600 font-bold mt-0.5">✓</span><span class="step-text"></span>`;
+                li.querySelector('.step-text').textContent = step;
+                actionsEl.appendChild(li);
+            });
+
+            // 성찰 질문
+            const questionsEl = document.getElementById('reportReflectionQuestions');
+            questionsEl.innerHTML = '';
+            (report.reflectionQuestions || []).forEach((q) => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-2 text-xs sm:text-sm text-stone-700';
+                li.innerHTML = `<span class="text-terracotta-500 font-bold">Q.</span><span class="q-text"></span>`;
+                li.querySelector('.q-text').textContent = q;
+                questionsEl.appendChild(li);
+            });
+
+            // UI 상태 전환
+            loadingReportState.classList.add('hidden');
+            emptyReportState.classList.add('hidden');
+            resultReportState.classList.remove('hidden');
+        }
+
+        /**
+         * 1:1 후속 상담 UI 초기화
+         */
+        function resetChatUI() {
+            chatMessagesEl.innerHTML = `
+                <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-sage-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">상담</div>
+                    <div class="bg-white border border-stone-200/80 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs sm:text-sm text-stone-700 leading-relaxed shadow-sm">
+                        그림 해석을 보시며 마음에 와닿았거나, 궁금한 부분이 있으실까요? 지금 떠오르는 감정을 편하게 말씀해 주세요.
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * 대화 말풍선 추가 헬퍼
+         */
+        function appendChatMessage(role, text) {
+            const wrapper = document.createElement('div');
+            if (role === 'user') {
+                wrapper.className = 'flex justify-end';
+                const bubble = document.createElement('div');
+                bubble.className = 'max-w-[82%] bg-sage-600 text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed shadow-sm whitespace-pre-wrap';
+                bubble.textContent = text;
+                wrapper.appendChild(bubble);
+            } else {
+                wrapper.className = 'flex items-start gap-2.5';
+                wrapper.innerHTML = `
+                    <div class="w-7 h-7 rounded-full bg-sage-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">상담</div>
+                    <div class="max-w-[85%] bg-white border border-stone-200/80 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs sm:text-sm text-stone-700 leading-relaxed shadow-sm whitespace-pre-wrap msg-body"></div>
+                `;
+                wrapper.querySelector('.msg-body').textContent = text;
+            }
+            chatMessagesEl.appendChild(wrapper);
+            chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+            return wrapper;
+        }
+
+        /**
+         * 1:1 후속 상담 메시지 전송 처리
+         */
+        async function sendFollowUpChat(userText) {
+            const trimmed = userText.trim();
+            if (!trimmed || state.isChatting || !state.lastReport) return;
+
+            state.isChatting = true;
+            btnSendChat.disabled = true;
+            chatInput.value = '';
+
+            appendChatMessage('user', trimmed);
+            const typingBubble = appendChatMessage('model', '상담사가 답변을 적고 있습니다...');
+            typingBubble.querySelector('.msg-body').classList.add('text-stone-400', 'animate-pulse');
+
+            try {
+                const systemPrompt = `당신은 30년 경력의 따뜻한 한국인 심리상담사(3도형 그림심리상담 전문가)입니다.
+방금 내담자의 검정 단색 3도형 그림을 아래와 같이 분석해 주었습니다.
+[이전 분석 요약]
+- 제목: ${state.lastReport.summaryTitle}
+- 핵심 상태: ${state.lastReport.emotionalState}
+- 공간/선/여백 분석: ${state.lastReport.spatialAndColorAnalysis}
+- 조언: ${state.lastReport.counselorAdvice}
+
+내담자의 후속 질문에 대해 그림의 맥락을 기억하면서, 너무 길지 않고 따뜻하며 실질적인 공감이 담긴 상담 답변(3~5문장)을 존댓말로 전하세요. 마크다운 기호(*, # 등)는 사용하지 말고 자연스러운 대화체로 써주세요.`;
+
+                const contents = [
+                    ...state.chatHistory,
+                    { role: 'user', parts: [{ text: trimmed }] },
+                ];
+
+                const payload = {
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    contents,
+                };
+
+                const result = await fetchGeminiWithRetry(payload);
+                const reply = result?.candidates?.[0]?.content?.parts?.[0]?.text?.trim()
+                    || '마음을 나눠주셔서 감사합니다. 잠시 연결이 매끄럽지 않았는데, 한 번만 다시 말씀해 주시겠어요?';
+
+                typingBubble.querySelector('.msg-body').classList.remove('text-stone-400', 'animate-pulse');
+                typingBubble.querySelector('.msg-body').textContent = reply;
+
+                state.chatHistory.push({ role: 'user', parts: [{ text: trimmed }] });
+                state.chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+            } catch (err) {
+                console.error('후속 상담 오류:', err);
+                typingBubble.querySelector('.msg-body').classList.remove('animate-pulse');
+                typingBubble.querySelector('.msg-body').textContent = '잠시 응답이 지연되었습니다. 다시 한 번 전송해 주세요.';
+            } finally {
+                state.isChatting = false;
+                btnSendChat.disabled = false;
+                chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+            }
+        }
+
+        /**
+         * 리포트 텍스트 클립보드 복사 (iFrame 호환 document.execCommand 활용)
+         */
+        function copyReportToClipboard() {
+            if (!state.lastReport) return;
+            const r = state.lastReport;
+            const shapesText = (r.shapeAnalysis || [])
+                .map((s) => `- ${s.shapeLabel}: ${s.interpretation}`)
+                .join('\n');
+            const actionsText = (r.actionSteps || []).map((a) => `· ${a}`).join('\n');
+            const questionsText = (r.reflectionQuestions || []).map((q) => `Q. ${q}`).join('\n');
+
+            const fullText = `[마음도형 30년 - 3도형 그림심리상담 리포트]
+제목: ${r.summaryTitle}
+
+${r.warmOpening}
+
+[핵심 마음 상태]
+키워드: ${(r.keywords || []).map((k) => `#${k}`).join(' ')}
+${r.emotionalState}
+
+[3도형별 심층 해석]
+${shapesText}
+
+[공간 배치 · 선의 흐름 · 여백 심리]
+${r.spatialAndColorAnalysis}
+
+[30년 차 상담사의 조언]
+${r.counselorAdvice}
+${actionsText}
+
+[오늘의 성찰 질문]
+${questionsText}`;
+
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = fullText;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast('상담 리포트가 클립보드에 복사되었습니다.');
+            } catch (err) {
+                showToast('복사에 실패했습니다. 텍스트를 직접 선택해 복사해 주세요.', true);
+            }
+        }
+
+        /**
+         * 상담 기록 LocalStorage 저장 및 불러오기
+         */
+        function loadHistory() {
+            try {
+                const raw = localStorage.getItem(state.historyKey);
+                return raw ? JSON.parse(raw) : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveSessionToHistory(sessionItem) {
+            try {
+                const list = loadHistory();
+                list.unshift(sessionItem);
+                // 최대 12건 보관 (저장 용량 보호)
+                const trimmed = list.slice(0, 12);
+                localStorage.setItem(state.historyKey, JSON.stringify(trimmed));
+                updateHistoryBadge();
+            } catch (e) {
+                // 용량 초과 등 예외 시 조용히 처리
+            }
+        }
+
+        function deleteHistoryItem(id) {
+            try {
+                const list = loadHistory().filter((item) => item.id !== id);
+                localStorage.setItem(state.historyKey, JSON.stringify(list));
+                renderHistoryModalList();
+                updateHistoryBadge();
+                showToast('선택한 상담 기록이 삭제되었습니다.');
+            } catch {
+                showToast('기록 삭제 중 문제가 발생했습니다.', true);
+            }
+        }
+
+        function updateHistoryBadge() {
+            const count = loadHistory().length;
+            if (count > 0) {
+                historyCountBadge.textContent = count;
+                historyCountBadge.classList.remove('hidden');
+            } else {
+                historyCountBadge.classList.add('hidden');
+            }
+        }
+
+        function renderHistoryModalList() {
+            const list = loadHistory();
+            historyListEl.innerHTML = '';
+
+            if (list.length === 0) {
+                historyListEl.innerHTML = `
+                    <div class="py-12 text-center text-stone-400 space-y-2">
+                        <p class="text-2xl">○ △ □</p>
+                        <p class="text-sm font-medium">아직 보관된 그림상담 기록이 없습니다.</p>
+                        <p class="text-xs">그림을 그리고 분석을 받으면 이곳에 자동으로 차곡차곡 저장됩니다.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80 flex items-center gap-3.5 hover:border-sage-300 transition';
+                card.innerHTML = `
+                    <img src="${item.thumbnail}" alt="저장된 3도형 그림" class="w-20 h-15 object-cover rounded-xl bg-white border border-stone-200 shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-bold text-slateInk truncate item-title"></p>
+                        <p class="text-xs text-stone-500 mt-0.5 item-date"></p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button type="button" class="btn-view-history px-2.5 py-1 rounded-lg bg-sage-600 hover:bg-sage-700 text-white text-xs font-medium transition">해석 다시 보기</button>
+                            <button type="button" class="btn-del-history px-2.5 py-1 rounded-lg bg-white border border-stone-200 hover:bg-terracotta-50 hover:text-terracotta-600 text-stone-500 text-xs font-medium transition">삭제</button>
+                        </div>
+                    </div>
+                `;
+                card.querySelector('.item-title').textContent = item.title;
+                card.querySelector('.item-date').textContent = item.createdAt;
+                card.querySelector('.btn-view-history').addEventListener('click', () => {
+                    state.lastReport = item.report;
+                    state.chatHistory = [];
+                    renderReport(item.report, item.metrics);
+                    resetChatUI();
+                    closeModal('historyModal');
+                    showToast('이전 그림상담 리포트를 불러왔습니다.');
+                });
+                card.querySelector('.btn-del-history').addEventListener('click', () => {
+                    deleteHistoryItem(item.id);
+                });
+                historyListEl.appendChild(card);
+            });
+        }
+
+        /**
+         * 모달 열기 / 닫기 유틸리티
+         */
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        /**
+         * 이벤트 리스너 초기화
+         */
+        function initEventListeners() {
+            // 도구 버튼
+            document.querySelectorAll('.tool-btn').forEach((btn) => {
+                btn.addEventListener('click', () => selectTool(btn.dataset.tool));
+            });
+
+            // 선 굵기 버튼
+            document.querySelectorAll('.size-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    state.sizeKey = btn.dataset.size;
+                    document.querySelectorAll('.size-btn').forEach((b) => {
+                        const active = b.dataset.size === state.sizeKey;
+                        b.classList.toggle('bg-white', active);
+                        b.classList.toggle('text-slateInk', active);
+                        b.classList.toggle('shadow-sm', active);
+                        b.classList.toggle('text-stone-500', !active);
+                    });
+                });
+            });
+
+            // 먼저 그린 도형 선택 토글
+            document.querySelectorAll('.first-shape-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const val = btn.dataset.firstShape;
+                    state.firstShape = state.firstShape === val ? '' : val;
+                    document.querySelectorAll('.first-shape-btn').forEach((b) => {
+                        const selected = b.dataset.firstShape === state.firstShape;
+                        b.classList.toggle('bg-sage-600', selected);
+                        b.classList.toggle('text-white', selected);
+                        b.classList.toggle('border-sage-600', selected);
+                        b.classList.toggle('bg-stone-50', !selected);
+                        b.classList.toggle('text-stone-600', !selected);
+                        b.classList.toggle('border-stone-200', !selected);
+                    });
+                });
+            });
+
+            // 캔버스 마우스 & 터치 이벤트
+            canvas.addEventListener('mousedown', handleDrawStart);
+            window.addEventListener('mousemove', handleDrawMove);
+            window.addEventListener('mouseup', handleDrawEnd);
+
+            canvas.addEventListener('touchstart', handleDrawStart, { passive: false });
+            canvas.addEventListener('touchmove', handleDrawMove, { passive: false });
+            canvas.addEventListener('touchend', handleDrawEnd);
+            canvas.addEventListener('touchcancel', handleDrawEnd);
+
+            // 실행 취소 / 다시 실행
+            btnUndo.addEventListener('click', () => {
+                if (state.strokes.length === 0) return;
+                state.redoStack.push(state.strokes.pop());
+                redrawCanvas();
+            });
+
+            btnRedo.addEventListener('click', () => {
+                if (state.redoStack.length === 0) return;
+                state.strokes.push(state.redoStack.pop());
+                redrawCanvas();
+            });
+
+            // 전체 지우기 모달 확인
+            btnClear.addEventListener('click', () => {
+                if (state.strokes.length === 0) {
+                    showToast('도화지가 이미 비어 있습니다.');
+                    return;
+                }
+                openModal('confirmClearModal');
+            });
+
+            document.getElementById('btnConfirmClear').addEventListener('click', () => {
+                state.strokes = [];
+                state.redoStack = [];
+                state.drawingStartTime = null;
+                redrawCanvas();
+                closeModal('confirmClearModal');
+                showToast('도화지를 깨끗하게 비웠습니다.');
+            });
+
+            // 그림 이미지 다운로드
+            btnDownload.addEventListener('click', () => {
+                if (state.strokes.length === 0) {
+                    showToast('저장할 그림을 먼저 그려주세요.', true);
+                    return;
+                }
+                const link = document.createElement('a');
+                const title = drawingTitleInput.value.trim() || '3도형_그림상담';
+                link.download = `${title.replace(/\s+/g, '_')}.png`;
+                link.href = exportCanvasToPngDataUrl(1200, 900);
+                link.click();
+                showToast('그림을 이미지 파일로 저장했습니다.');
+            });
+
+            // 그림 분석 버튼
+            btnAnalyze.addEventListener('click', analyzeDrawing);
+
+            // 리포트 복사 버튼
+            document.getElementById('btnCopyReport').addEventListener('click', copyReportToClipboard);
+
+            // 1:1 후속 상담 폼 및 추천 질문 버튼
+            chatForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                sendFollowUpChat(chatInput.value);
+            });
+
+            document.querySelectorAll('.quick-chat-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    sendFollowUpChat(btn.textContent.trim());
+                });
+            });
+
+            // 헤더 모달 버튼
+            document.getElementById('btnOpenGuide').addEventListener('click', () => openModal('guideModal'));
+            document.getElementById('btnOpenHistory').addEventListener('click', () => {
+                renderHistoryModalList();
+                openModal('historyModal');
+            });
+
+            // 모달 닫기 버튼 및 배경 클릭 닫기
+            document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+                btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+            });
+
+            ['guideModal', 'historyModal', 'confirmClearModal'].forEach((id) => {
+                const modalEl = document.getElementById(id);
+                modalEl.addEventListener('click', (e) => {
+                    if (e.target === modalEl) closeModal(id);
+                });
+            });
+
+            // 화면 리사이즈 대응
+            window.addEventListener('resize', resizeCanvas);
+        }
+
+        // 앱 초기화 (Window Load 시점)
+        window.addEventListener('load', () => {
+            selectTool('freehand');
+            initEventListeners();
+            resizeCanvas();
+            updateHistoryBadge();
+        });
+    </script>
+</body>
+</html>
